@@ -125,24 +125,31 @@ buOyunPrenses.push(o.isim);
 }
 });
 
-// 🔥 KURTARMA (DOĞRU HAL)
+// 🔥 KURTARMA (KESİN DOĞRU HAL)
 oyuncular.forEach(o=>{
 
+// prenses değilse geç
 if(!o.prenses) return;
 
-// ❌ MASADA YOK → KURTULAMAZ
+// ❗ MASADA YOKSA ASLA KURTULAMAZ
 if(!masa.has(o.isim)) return;
 
-// ❌ BU OYUN DA PRENSES → KURTULAMAZ
+// ❗ BU OYUNDA YİNE PRENSESSE KURTULAMAZ
 if(buOyunPrenses.includes(o.isim)) return;
 
-// ✔ MASADA BAŞKA PRENSES VARSA → KURTULUR
-let baska = buOyunPrenses
-.filter(x=>masa.has(x))
-.some(x=>x!==o.isim);
+// ✔ MASADA BAŞKA PRENSES VAR MI
+let baskaVar = false;
 
-if(baska){
-o.prenses=false;
+for(let isim of buOyunPrenses){
+  if(isim !== o.isim && masa.has(isim)){
+    baskaVar = true;
+    break;
+  }
+}
+
+// ✔ SADECE BU DURUMDA KURTULUR
+if(baskaVar){
+  o.prenses = false;
 }
 
 });
